@@ -1,4 +1,3 @@
-//api login
 import 'package:bada_patra_task/wara_badapatra_table.dart';
 import 'package:flutter/material.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -24,6 +23,7 @@ class _LoginPageState extends State<LoginPage> {
 
   bool _isHovering = false;
   bool _isLoading = false;
+  bool _isPasswordVisible = false; // Password visibility toggle
 
   @override
   void dispose() {
@@ -99,9 +99,7 @@ class _LoginPageState extends State<LoginPage> {
 
           Navigator.pushReplacement(
             context,
-            MaterialPageRoute(
-              builder: (context) => WaraBadapatraTable(),
-            ), //NAVIGATION
+            MaterialPageRoute(builder: (context) => WaraBadapatraTable()),
           );
         } else {
           _showError(jsonResponse['message'] ?? 'Login failed. Try again.');
@@ -194,13 +192,27 @@ class _LoginPageState extends State<LoginPage> {
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
+            // Password field with eye toggle
             TextFormField(
               controller: _passwordController,
-              obscureText: true,
+              obscureText: !_isPasswordVisible, // false = show, true = hide
               decoration: InputDecoration(
                 hintText: '........',
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
+                ),
+                suffixIcon: IconButton(
+                  icon: Icon(
+                    _isPasswordVisible
+                        ? Icons
+                            .visibility // eye open = password visible
+                        : Icons.visibility_off, // eye closed = password hidden
+                  ),
+                  onPressed: () {
+                    setState(() {
+                      _isPasswordVisible = !_isPasswordVisible;
+                    });
+                  },
                 ),
               ),
               validator:
