@@ -1,0 +1,9 @@
+<resources>
+    <string name="id_no">क्र.सं.</string>
+    <string name="service_type">सेवाको किसिम</string>
+    <string name="service_requirement">सेवा प्राप्त गर्न पेश गर्नुपर्ने बिबरण</string>
+    <string name="price">लाग्‍ने शुल्क</string>
+    <string name="time">लाग्‍ने समय</string>
+    <string name="service_branch">सेवा दिने शाखा</string>
+    <string name="comment_section">गुनासो सुन्‍ने अधिकारी</string>
+</resources>

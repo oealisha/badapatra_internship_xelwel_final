@@ -1,0 +1,67 @@
+name: bada_patra_task
+description: "A new Flutter project."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.7.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  audioplayers: ^5.2.1
+  connectivity_plus: ^5.0.2 # Use latest version, remove older duplicate
+  crypto: ^3.0.2
+  cupertino_icons: ^1.0.8
+  drift: ^1.7.0
+  flutter_localizations:
+    sdk: flutter
+  flutter_tts: ^3.3.3
+  http: ^0.13.6
+  intl: ^0.19.0
+  marquee: ^2.2.3
+  path: ^1.8.3 # Keep latest version only
+  path_provider: ^2.1.2 # Keep latest version only
+  provider: ^6.1.1
+  shared_preferences: ^2.0.15
+  socket_io_client: ^1.0.2
+  sqlite3_flutter_libs: ^0.5.0
+  sqflite: ^2.0.2
+  video_player: ^2.4.7
+  flutter_svg: ^2.0.7
+  flutter_secure_storage: ^9.0.0
+  sembast: ^3.4.0
+  sembast_web: ^2.0.2 # For Flutter web support
+  url_launcher: ^6.3.1
+  #sqflite_inspector: ^0.1.0
+  collection: ^1.17.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.1
+  drift_dev: ^1.7.0
+  build_runner: ^2.1.11
+
+flutter:
+  uses-material-design: true
+  generate: true
+  assets:
+    # Images
+    - assets/images/flag.png
+    - assets/images/mflag.jpg
+    - assets/images/flag1.gif
+    - assets/images/logonepal.jpg
+    - assets/images/profile.jpeg
+    - assets/images/woman.png
+    - assets/images/alisha.jpg
+    - assets/images/news.jpg
+    - assets/images/qr_code.png
+
+    # Audio
+    - assets/audio/nepali.mp3
+
+    # JSON
+    - assets/json/news_data.json
+    - assets/json/badapatra.json
+    - assets/json/service.json
