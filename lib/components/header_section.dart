@@ -1,135 +1,197 @@
 import 'package:flutter/material.dart';
+import 'package:marquee/marquee.dart';
 
 class HeaderSection extends StatelessWidget {
   const HeaderSection({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          // Left side - Logo
-          Image.asset('assets/images/logonepal.jpg', height: 120),
-
-          // Middle - Title Section
-          Column(
-            children: [
-              Text(
-                'भानु नगरपालिका',
-                style: TextStyle(
-                  color: Color(0xFFcd0711),
-                  fontSize: 32,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              Text(
-                'नगर कार्यपालिकाको कार्यालय',
-                style: TextStyle(
-                  color: Color(0xFFcd0711),
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              Text(
-                'तनहुँ',
-                style: TextStyle(color: Color(0xFF2056ae), fontSize: 18),
-              ),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 28, vertical: 5),
-                decoration: BoxDecoration(
-                  color: Color(0xFFcc0000),
-                  borderRadius: BorderRadius.circular(24),
-                ),
-                margin: EdgeInsets.only(top: 5),
-                child: Text(
-                  'नागरिक बडापत्र',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 22,
-                    height: 1,
+    return PreferredSize(
+      preferredSize: const Size.fromHeight(220), // same height as before
+      child: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        automaticallyImplyLeading: false,
+        title: Column(
+          children: [
+            // 🔵 News Marquee
+            Container(
+              width: double.infinity,
+              height: 26,
+              color: const Color(0xFF2E64C7),
+              child: Row(
+                children: [
+                  Material(
+                    color: const Color(0xFF233072),
+                    child: Container(
+                      height: 16,
+                      width: 130,
+                      alignment: Alignment.center,
+                      child: const Text(
+                        '📢 सूचनाहरु:',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.yellow,
+                        ),
+                      ),
+                    ),
                   ),
-                ),
-              ),
-            ],
-          ),
-
-          // Right side - Contact details
-          Row(
-            children: [
-              Container(
-                height: 180,
-                padding: EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: Color.fromARGB(255, 241, 238, 238),
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(
-                    color: Color.fromARGB(255, 219, 216, 216),
-                    width: 2,
+                  Expanded(
+                    child: Marquee(
+                      text:
+                          '🔴 Latest Updates: Flutter 4.0 released! | Nepal ranks top in tourism | AI advancements reshape industries',
+                      style: const TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                      velocity: 38.0,
+                      blankSpace: 20,
+                    ),
                   ),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildContactRow(
-                      icon: Icons.phone,
-                      color: Color.fromARGB(255, 169, 6, 22),
-                      text: '०६५-४२६६३०',
-                    ),
-                    SizedBox(height: 4),
-                    _buildContactRow(
-                      icon: Icons.language,
-                      color: Color.fromARGB(255, 6, 104, 184),
-                      text: 'bhanu.gov.np',
-                    ),
-                    SizedBox(height: 4),
-                    _buildContactRow(
-                      icon: Icons.email,
-                      color: Color.fromARGB(255, 7, 179, 13),
-                      text: 'bhanu@gmail.com',
-                    ),
-                    SizedBox(height: 4),
-                    _buildContactRow(
-                      icon: Icons.phone,
-                      color: Color.fromARGB(255, 192, 145, 7),
-                      text: '०६५-४२६०३८',
-                    ),
-                  ],
-                ),
+                ],
               ),
-              // Flag image
-              AnimatedOpacity(
-                opacity: 0.3,
-                duration: Duration(minutes: 30),
-                child: Padding(
-                  padding: EdgeInsets.only(left: 12),
-                  child: Image.asset('assets/images/flag1.gif', height: 110),
-                ),
+            ),
+
+            // ✅ Header Section (Original Height)
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Logo
+                      Image.asset('assets/images/logonepal.jpg', height: 60),
+                      const SizedBox(width: 8),
+
+                      // Municipality Info
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: const [
+                            Text(
+                              'भानु नगरपालिका',
+                              style: TextStyle(
+                                color: Color(0xFFcd0711),
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            Text(
+                              'नगर कार्यपालिकाको कार्यालय',
+                              style: TextStyle(
+                                color: Color(0xFFcd0711),
+                                fontSize: 14,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            Text(
+                              'तनहुँ',
+                              style: TextStyle(
+                                color: Color(0xFF2056ae),
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+
+                      // Contact Box + Flag
+                      Flexible(
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            Expanded(
+                              child: Container(
+                                height: 90,
+                                padding: const EdgeInsets.all(4),
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFFF1EEEE),
+                                  borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(
+                                    color: const Color(0xFFDBD8D8),
+                                    width: 1,
+                                  ),
+                                ),
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  alignment: Alignment.centerLeft,
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      _contactRow(
+                                        Icons.phone,
+                                        '०६५-४२६६३०',
+                                        bg: Colors.red,
+                                      ),
+                                      _contactRow(
+                                        Icons.language,
+                                        'bhanu.gov.np',
+                                        bg: Colors.blue,
+                                      ),
+                                      _contactRow(
+                                        Icons.email,
+                                        'bhanu@gmail.com',
+                                        bg: Colors.green,
+                                      ),
+                                      _contactRow(
+                                        Icons.phone,
+                                        '०६५-४२६०३८',
+                                        bg: Colors.amber,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            Opacity(
+                              opacity: 0.5,
+                              child: Image.asset(
+                                'assets/images/flag1.gif',
+                                height: 60,
+                                width: 40,
+                                fit: BoxFit.contain,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  );
+                },
               ),
-            ],
-          ),
-        ],
+            ),
+          ],
+        ),
       ),
     );
   }
 
-  Widget _buildContactRow({
-    required IconData icon,
-    required Color color,
-    required String text,
+  // ✅ Contact Row Widget (kept private here)
+  static Widget _contactRow(
+    IconData icon,
+    String text, {
+    Color bg = Colors.grey,
+    Color color = Colors.black,
   }) {
-    return Row(
-      children: [
-        CircleAvatar(
-          backgroundColor: color,
-          child: Icon(icon, color: Colors.white, size: 18),
-          radius: 18,
-        ),
-        SizedBox(width: 6),
-        Text(text, style: TextStyle(color: Colors.black, fontSize: 14)),
-      ],
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 4.0),
+      child: Row(
+        children: [
+          CircleAvatar(
+            backgroundColor: bg,
+            child: Icon(icon, color: Colors.white, size: 20),
+            radius: 18,
+          ),
+          const SizedBox(width: 6),
+          Text(text, style: TextStyle(color: color, fontSize: 16)),
+        ],
+      ),
     );
   }
 }

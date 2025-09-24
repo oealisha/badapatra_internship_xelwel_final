@@ -73,7 +73,7 @@ class MyApp extends StatelessWidget {
       title: 'Nagarik Wada Patra',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(primarySwatch: Colors.blue),
-      home: const LoginPage(), // 👈 Always goes to LoginPage
+      home: const LoginPage(), //  Always goes to LoginPage
     );
   }
 }

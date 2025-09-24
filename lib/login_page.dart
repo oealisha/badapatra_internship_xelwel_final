@@ -1,3 +1,8 @@
+import 'package:bada_patra_task/components/header_section.dart';
+import 'package:bada_patra_task/components/news_broadcast_page.dart';
+import 'package:bada_patra_task/components/sidebar_widget.dart';
+import 'package:bada_patra_task/grid_button.dart';
+//import 'package:bada_patra_task/header.dart';
 import 'package:bada_patra_task/wara_badapatra_table.dart';
 import 'package:flutter/material.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -97,9 +102,10 @@ class _LoginPageState extends State<LoginPage> {
             );
           }
 
+          //NAVIGATION:
           Navigator.pushReplacement(
             context,
-            MaterialPageRoute(builder: (context) => WaraBadapatraTable()),
+            MaterialPageRoute(builder: (context) => HeaderSection()),
           );
         } else {
           _showError(jsonResponse['message'] ?? 'Login failed. Try again.');
